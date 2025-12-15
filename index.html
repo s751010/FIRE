@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>بحث عن الطفاية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="message" class="msg hidden"></div>
+
+    <div class="container">
+        <h2>🔍 ابحث عن طفاية الحريق</h2>
+        <input type="text" id="codeInput" placeholder="أدخل رمز الطفاية (مثل: ZM-BA1-FE01)" autocomplete="off" />
+        <button onclick="searchFireExtinguisher()">بحث</button>
+        <div id="result" class="hidden"></div>
+    </div>
+
+    <div class="container">
+        <h2>✅ تسجيل تشييك طفاية الحريق</h2>
+        <input type="text" id="codeInputCheck" placeholder="أدخل رمز الطفاية" autocomplete="off" />
+        <select id="monthSelect">
+            <option value="">اختر الشهر</option>
+            <option value="يناير">يناير</option>
+            <option value="فبراير">فبراير</option>
+            <option value="مارس">مارس</option>
+            <option value="أبريل">أبريل</option>
+            <option value="مايو">مايو</option>
+            <option value="يونيو">يونيو</option>
+            <option value="يوليو">يوليو</option>
+            <option value="أغسطس">أغسطس</option>
+            <option value="سبتمبر">سبتمبر</option>
+            <option value="أكتوبر">أكتوبر</option>
+            <option value="نوفمبر">نوفمبر</option>
+            <option value="ديسمبر">ديسمبر</option>
+        </select>
+        <input type="number" id="yearInput" placeholder="السنة (مثل: 2025)" min="2000" max="2100" />
+        <button onclick="recordCheck()">سجل التشييك</button>
+    </div>
+
+    <div class="container">
+        <h2>📊 تقرير جميع الطفايات</h2>
+        <button onclick="filterReport('checked')" style="background: #28a745;">الطفيات التي تم التشييك عليها</button>
+        <button onclick="filterReport('unchecked')" style="background: #dc3545;">الطفيات التي لم يتم التشييك عليها</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>الرمز</th>
+                    <th>النوع</th>
+                    <th>المادة</th>
+                    <th>السعة</th>
+                    <th>المكان</th>
+                    <th>آخر تشييك</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody id="reportTable"></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
