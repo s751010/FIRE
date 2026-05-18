@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>المهندس سياف - مدرب السلامة والصحة المهنية</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<div id="loginScreen" class="screen active">
+  <div class="login-box">
+    <div class="logo-area">
+      <div class="avatar-big">🛡️</div>
+      <h1>المهندس سياف</h1>
+      <p class="subtitle">مساعد تدريب السلامة والصحة المهنية</p>
+      <p class="subtitle-en">HSE Training Assistant</p>
+    </div>
+    <div class="login-form">
+      <label>أدخل كلمة المرور للدخول</label>
+      <div class="password-wrap">
+        <input type="password" id="passwordInput" placeholder="كلمة المرور" maxlength="10" autocomplete="off"/>
+        <span class="eye-toggle" onclick="togglePassword()">👁</span>
+      </div>
+      <button class="btn-primary" onclick="checkLogin()">دخول</button>
+      <p id="loginError" class="error-msg hidden">❌ كلمة المرور غير صحيحة</p>
+    </div>
+  </div>
+</div>
+
+<!-- الشاشة الرئيسية -->
+<div id="mainScreen" class="screen hidden">
+  <!-- شريط جانبي -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="avatar-sm">🛡️</div>
+      <div>
+        <strong>المهندس سياف</strong>
+        <small>HSE Trainer</small>
+      </div>
+      <button class="close-sidebar" onclick="toggleSidebar()">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" onclick="showSection('chat')" data-section="chat">
+        💬 محادثة ومعلومات
+      </button>
+      <button class="nav-btn" onclick="showSection('exam')" data-section="exam">
+        📝 اختبر نفسك
+      </button>
+      <button class="nav-btn" onclick="showSection('extinguisher')" data-section="extinguisher">
+        🧯 الطفايات
+      </button>
+      <button class="nav-btn" onclick="showSection('progress')" data-section="progress">
+        📊 تقدمك
+      </button>
+      <button class="nav-btn" onclick="showSection('topics')" data-section="topics">
+        📚 مواضيع التدريب
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">🚪 خروج</button>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <span id="sectionTitle">💬 محادثة ومعلومات</span>
+      <div class="score-badge" id="topScore">النقاط: <span id="scoreDisplay">0</span></div>
+    </div>
+
+    <!-- قسم المحادثة -->
+    <div id="section-chat" class="section active">
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            <div class="msg-avatar">🛡️</div>
+            <div class="msg-bubble">
+              أهلاً وسهلاً! أنا المهندس سياف، مساعدك في تدريب السلامة والصحة المهنية.<br/><br/>
+              يمكنك سؤالي عن أي موضوع في السلامة، أو اختر من الأزرار السريعة أدناه.
+            </div>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button onclick="quickAsk('ما هي أنواع طفايات الحريق؟')">🧯 أنواع الطفايات</button>
+          <button onclick="quickAsk('ما هي مراحل إطفاء الحريق؟')">🔥 مراحل الإطفاء</button>
+          <button onclick="quickAsk('ما هي معدات الحماية الشخصية؟')">🦺 معدات الحماية</button>
+          <button onclick="quickAsk('ما هي إجراءات الطوارئ؟')">🚨 إجراءات الطوارئ</button>
+          <button onclick="quickAsk('ما هي مخاطر العمل الشائعة؟')">⚠️ مخاطر العمل</button>
+          <button onclick="quickAsk('كيف أحدد المخاطر؟')">🔍 تحديد المخاطر</button>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+          <button onclick="sendMessage()">إرسال ✈️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم الاختبار -->
+    <div id="section-exam" class="section hidden">
+      <div class="exam-container">
+        <div id="examIntro" class="exam-intro">
+          <h2>📝 اختبر معلوماتك في السلامة</h2>
+          <p>سيقوم المهندس سياف بتقييم معلوماتك وتتبع نقاط ضعفك لمساعدتك على التحسين.</p>
+          <div class="exam-stats">
+            <div class="stat-box">
+              <span id="totalQuestions">0</span>
+              <label>أسئلة تمت</label>
+            </div>
+            <div class="stat-box">
+              <span id="correctAnswers">0</span>
+              <label>إجابات صحيحة</label>
+            </div>
+            <div class="stat-box">
+              <span id="successRate">0%</span>
+              <label>معدل النجاح</label>
+            </div>
+          </div>
+          <div class="category-select">
+            <label>اختر موضوع الاختبار:</label>
+            <div class="cat-buttons">
+              <button class="cat-btn active" data-cat="all" onclick="selectCategory(this,'all')">جميع المواضيع</button>
+              <button class="cat-btn" data-cat="fire" onclick="selectCategory(this,'fire')">🔥 الحريق</button>
+              <button class="cat-btn" data-cat="ppe" onclick="selectCategory(this,'ppe')">🦺 معدات الحماية</button>
+              <button class="cat-btn" data-cat="hazard" onclick="selectCategory(this,'hazard')">⚠️ المخاطر</button>
+              <button class="cat-btn" data-cat="emergency" onclick="selectCategory(this,'emergency')">🚨 الطوارئ</button>
+              <button class="cat-btn" data-cat="weak" onclick="selectCategory(this,'weak')">🔁 نقاط ضعفي</button>
+            </div>
+          </div>
+          <button class="btn-primary btn-start" onclick="startExam()">ابدأ الاختبار ▶</button>
+        </div>
+
+        <div id="examActive" class="exam-active hidden">
+          <div class="exam-header">
+            <span id="questionCounter">سؤال 1 / 10</span>
+            <div class="progress-bar"><div id="progressFill" style="width:10%"></div></div>
+            <span id="examScore">نقاطك: 0</span>
+          </div>
+          <div class="question-card" id="questionCard">
+            <div class="q-category" id="qCategory">🔥 الحريق</div>
+            <h3 id="questionText">نص السؤال</h3>
+            <div class="options" id="optionsContainer"></div>
+            <div id="answerFeedback" class="hidden"></div>
+            <button id="nextBtn" class="btn-primary hidden" onclick="nextQuestion()">السؤال التالي ⟨</button>
+          </div>
+        </div>
+
+        <div id="examResult" class="exam-result hidden">
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <h2 id="resultTitle">نتيجة ممتازة!</h2>
+          <p id="resultText"></p>
+          <div class="result-stats">
+            <div class="stat-box"><span id="r-correct">0</span><label>صحيح</label></div>
+            <div class="stat-box"><span id="r-wrong">0</span><label>خطأ</label></div>
+            <div class="stat-box"><span id="r-score">0</span><label>نقاط</label></div>
+          </div>
+          <div id="weakTopics" class="weak-topics"></div>
+          <button class="btn-primary" onclick="retryExam()">حاول مرة أخرى 🔄</button>
+          <button class="btn-secondary" onclick="showSection('chat')">اطلب شرحاً 💬</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم الطفايات -->
+    <div id="section-extinguisher" class="section hidden">
+      <div class="ext-container">
+        <h2>🧯 نظام إدارة طفايات الحريق</h2>
+        <div class="ext-search">
+          <input type="text" id="extSearchInput" placeholder="ابحث برمز الطفاية (مثل: ZM-BA1-FE01)" oninput="searchExtinguisher()"/>
+        </div>
+        <div id="extResult" class="ext-result hidden"></div>
+        <div class="ext-stats" id="extStats"></div>
+        <div class="ext-filter">
+          <button onclick="filterExt('all')" class="filter-btn active">الكل</button>
+          <button onclick="filterExt('POWDER')" class="filter-btn">مسحوق</button>
+          <button onclick="filterExt('CO2')" class="filter-btn">ثاني أكسيد الكربون</button>
+          <button onclick="filterExt('FOAM')" class="filter-btn">رغوة</button>
+          <button onclick="filterExt('WATER')" class="filter-btn">ماء</button>
+        </div>
+        <div id="extTable" class="ext-table-wrap"></div>
+      </div>
+    </div>
+
+    <!-- قسم التقدم -->
+    <div id="section-progress" class="section hidden">
+      <div class="progress-container">
+        <h2>📊 تقدمك في التدريب</h2>
+        <div class="overall-progress" id="overallProgress"></div>
+        <div class="category-progress" id="categoryProgress"></div>
+        <div class="achievements" id="achievementsList"></div>
+        <button class="btn-danger" onclick="resetProgress()">🗑️ إعادة تعيين التقدم</button>
+      </div>
+    </div>
+
+    <!-- قسم المواضيع -->
+    <div id="section-topics" class="section hidden">
+      <div class="topics-container">
+        <h2>📚 مواضيع التدريب</h2>
+        <div class="topics-grid" id="topicsGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="agent.js"></script>
+</body>
+</html>
